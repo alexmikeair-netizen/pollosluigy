@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta de Relanzamiento — Pollos al Carbón</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fire: #E8420A;
+    --ember: #F97316;
+    --gold: #D4A017;
+    --smoke: #1A1614;
+    --ash: #2C2420;
+    --charcoal: #3D3330;
+    --cream: #F5EFE6;
+    --warm-white: #FBF7F2;
+    --text-muted: #8C7B72;
+    --green: #2D6A4F;
+    --green-light: #40916C;
+    --red-dark: #7B1D1D;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--smoke);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    background: radial-gradient(ellipse at 50% 80%, rgba(232,66,10,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse at 20% 20%, rgba(212,160,23,0.08) 0%, transparent 50%),
+                var(--smoke);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--fire), var(--gold), var(--fire), transparent);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--ember);
+    border: 1px solid rgba(249,115,22,0.3);
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 32px;
+    text-transform: uppercase;
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 96px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin-bottom: 8px;
+    animation: fadeUp 0.8s 0.15s ease forwards;
+    opacity: 0;
+  }
+
+  .hero h1 span {
+    display: block;
+    background: linear-gradient(135deg, var(--fire), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(13px, 2vw, 16px);
+    color: var(--text-muted);
+    max-width: 480px;
+    line-height: 1.7;
+    margin: 24px auto 48px;
+    animation: fadeUp 0.8s 0.3s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.45s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-meta-item {
+    text-align: center;
+  }
+
+  .hero-meta-item .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ember);
+  }
+
+  .hero-meta-item .label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .divider {
+    width: 1px;
+    height: 40px;
+    background: var(--charcoal);
+    align-self: center;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 80px 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--fire);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 40px;
+  }
+
+  /* CONTEXT BLOCK */
+  .context-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    background: var(--charcoal);
+    border: 1px solid var(--charcoal);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 48px;
+  }
+
+  .context-item {
+    background: var(--ash);
+    padding: 24px;
+  }
+
+  .context-item .ci-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .context-item .ci-value {
+    font-size: 15px;
+    color: var(--cream);
+    line-height: 1.5;
+  }
+
+  .context-item .ci-value strong {
+    color: var(--ember);
+  }
+
+  /* DIAGNOSIS */
+  .diagnosis-box {
+    background: linear-gradient(135deg, rgba(123,29,29,0.2), rgba(44,36,32,0.8));
+    border: 1px solid rgba(232,66,10,0.2);
+    border-left: 3px solid var(--fire);
+    border-radius: 4px;
+    padding: 32px;
+    margin-bottom: 48px;
+  }
+
+  .diagnosis-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 16px;
+    color: var(--cream);
+  }
+
+  .diagnosis-box p {
+    color: var(--text-muted);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  .diagnosis-box p strong {
+    color: var(--cream);
+  }
+
+  /* SCENARIOS */
+  .scenarios-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .scenario-card {
+    background: var(--ash);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--charcoal);
+    transition: border-color 0.3s;
+  }
+
+  .scenario-card:hover {
+    border-color: var(--charcoal);
+  }
+
+  .scenario-header {
+    padding: 28px 32px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .scenario-header:hover .toggle-icon {
+    color: var(--ember);
+  }
+
+  .scenario-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.15;
+    flex-shrink: 0;
+    width: 50px;
+  }
+
+  .scenario-info {
+    flex: 1;
+  }
+
+  .scenario-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .scenario-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .scenario-tagline {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .toggle-icon {
+    font-size: 20px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    margin-top: 4px;
+    transition: transform 0.3s, color 0.3s;
+  }
+
+  .scenario-card.open .toggle-icon {
+    transform: rotate(45deg);
+    color: var(--ember);
+  }
+
+  .scenario-body {
+    display: none;
+    padding: 0 32px 32px;
+    border-top: 1px solid var(--charcoal);
+  }
+
+  .scenario-card.open .scenario-body {
+    display: block;
+  }
+
+  .scenario-body-inner {
+    padding-top: 28px;
+  }
+
+  /* Metrics row */
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 2px;
+    background: var(--charcoal);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .metric-box {
+    background: var(--smoke);
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  .metric-box .mb-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .metric-box .mb-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  /* Two col */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 600px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  .pro-con-box {
+    background: var(--smoke);
+    border-radius: 3px;
+    padding: 20px;
+  }
+
+  .pro-con-box h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .pro-con-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pro-con-box ul li {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .pro-con-box ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    font-size: 11px;
+  }
+
+  .pros h4 { color: var(--green-light); }
+  .pros ul li::before { color: var(--green-light); }
+  .cons h4 { color: #EF4444; }
+  .cons ul li::before { color: #EF4444; }
+
+  /* Investment table */
+  .invest-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+
+  .invest-table tr {
+    border-bottom: 1px solid var(--charcoal);
+  }
+
+  .invest-table td {
+    padding: 10px 0;
+    color: var(--text-muted);
+  }
+
+  .invest-table td:last-child {
+    text-align: right;
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .invest-table tr.total td {
+    color: var(--cream);
+    font-weight: 600;
+    border-top: 1px solid var(--ember);
+    border-bottom: none;
+    padding-top: 14px;
+  }
+
+  .invest-table tr.total td:last-child {
+    color: var(--ember);
+    font-size: 15px;
+  }
+
+  /* Recommendation badge */
+  .rec-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(45,106,79,0.2);
+    border: 1px solid rgba(64,145,108,0.4);
+    border-radius: 2px;
+    padding: 8px 16px;
+    font-size: 12px;
+    color: var(--green-light);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+
+  .body-text {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  /* COLORS PER SCENARIO */
+  .s1 .scenario-tag { color: var(--ember); }
+  .s1 .scenario-number { color: var(--ember); }
+  .s1 .metric-box .mb-num { color: var(--ember); }
+
+  .s2 .scenario-tag { color: #60A5FA; }
+  .s2 .scenario-number { color: #60A5FA; }
+  .s2 .metric-box .mb-num { color: #60A5FA; }
+
+  .s3 .scenario-tag { color: var(--gold); }
+  .s3 .scenario-number { color: var(--gold); }
+  .s3 .metric-box .mb-num { color: var(--gold); }
+
+  /* RECOMMENDATION SECTION */
+  .rec-section {
+    background: linear-gradient(135deg, rgba(45,106,79,0.15), rgba(26,22,20,0.9));
+    border: 1px solid rgba(64,145,108,0.3);
+    border-radius: 4px;
+    padding: 48px 40px;
+    margin-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rec-section::before {
+    content: '★';
+    position: absolute;
+    right: 32px;
+    top: 24px;
+    font-size: 80px;
+    color: rgba(64,145,108,0.08);
+    font-family: 'Playfair Display', serif;
+  }
+
+  .rec-section .section-label { color: var(--green-light); }
+
+  .rec-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 700;
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+
+  .rec-section p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.9;
+    margin-bottom: 16px;
+    max-width: 680px;
+  }
+
+  .rec-section p strong {
+    color: var(--cream);
+  }
+
+  /* ROADMAP */
+  .roadmap {
+    margin-top: 48px;
+  }
+
+  .roadmap-phase {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .roadmap-phase::after {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 44px;
+    bottom: -32px;
+    width: 1px;
+    background: var(--charcoal);
+  }
+
+  .roadmap-phase:last-child::after { display: none; }
+
+  .phase-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--ash);
+    border: 2px solid var(--charcoal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    position: relative;
+    z-index: 1;
+  }
+
+  .roadmap-phase.active .phase-dot {
+    border-color: var(--ember);
+    background: rgba(232,66,10,0.1);
+    color: var(--ember);
+  }
+
+  .phase-content h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    padding-top: 8px;
+  }
+
+  .phase-content p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* COMPARISON TABLE */
+  .comp-table-wrap {
+    overflow-x: auto;
+    margin-top: 48px;
+  }
+
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .comp-table th {
+    padding: 14px 16px;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: var(--ash);
+    border-bottom: 2px solid var(--charcoal);
+  }
+
+  .comp-table th:not(:first-child) { text-align: center; }
+
+  .comp-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--charcoal);
+    color: var(--text-muted);
+  }
+
+  .comp-table td:not(:first-child) { text-align: center; }
+
+  .comp-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .comp-table .winner {
+    color: var(--green-light);
+    font-weight: 600;
+  }
+
+  .comp-table .mid { color: #60A5FA; }
+  .comp-table .low { color: #EF4444; }
+
+  /* FOOTER */
+  .doc-footer {
+    text-align: center;
+    padding: 60px 24px;
+    border-top: 1px solid var(--charcoal);
+    margin-top: 80px;
+  }
+
+  .doc-footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+  }
+
+  .doc-footer .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ember);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* WHATSAPP PLAN */
+  .wa-plan {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .wa-day {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 16px;
+    background: var(--smoke);
+    border-radius: 3px;
+  }
+
+  .wa-day-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--fire);
+    flex-shrink: 0;
+    padding-top: 2px;
+    width: 36px;
+  }
+
+  .wa-day-text {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .wa-day-text strong {
+    color: var(--cream);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* RISK TABLE */
+  .risk-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .risk-item {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    background: var(--smoke);
+    border-radius: 3px;
+    border-left: 3px solid rgba(239,68,68,0.4);
+  }
+
+  .risk-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .risk-content h5 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .risk-content p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Propuesta Estratégica · Reinauguración 2026</div>
+  <h1>
+    Pollos<br>
+    <span>al Carbón</span>
+  </h1>
+  <p class="hero-sub">Plan de relanzamiento para el Día del Padre — Tres escenarios, proyecciones reales, decisión fundamentada en datos.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="num">2</div>
+      <div class="label">Meses prep.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="hero-meta-item">
+      <div class="num">3</div>
+      <div class="label">Escenarios</div>
+    </div>
+    <div class="divider"></div>
+    <div class="hero-meta-item">
+      <div class="num">10x</div>
+      <div class="label">ROI máximo</div>
+    </div>
+    <div class="divider"></div>
+    <div class="hero-meta-item">
+      <div class="num">Jun</div>
+      <div class="label">Día del Padre</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTEXT -->
+<section>
+  <div class="section-label">01 · Contexto del negocio</div>
+  <h2 class="section-title">La situación actual</h2>
+
+  <div class="context-grid">
+    <div class="context-item">
+      <div class="ci-label">Tipo de negocio</div>
+      <div class="ci-value">Restaurante familiar, <strong>receta única</strong>, pollos al carbón</div>
+    </div>
+    <div class="context-item">
+      <div class="ci-label">Operación</div>
+      <div class="ci-value"><strong>Solo fines de semana</strong> — sábado y domingo</div>
+    </div>
+    <div class="context-item">
+      <div class="ci-label">Facturación actual</div>
+      <div class="ci-value"><strong>$8,000 – $15,000 MXN</strong> por fin de semana</div>
+    </div>
+    <div class="context-item">
+      <div class="ci-label">Situación financiera</div>
+      <div class="ci-value">Punto de equilibrio o <strong>números rojos</strong></div>
+    </div>
+    <div class="context-item">
+      <div class="ci-label">Evento objetivo</div>
+      <div class="ci-value"><strong>Día del Padre</strong> — fecha de alta demanda natural</div>
+    </div>
+    <div class="context-item">
+      <div class="ci-label">Activo disponible</div>
+      <div class="ci-value">Base de <strong>clientes fieles</strong> + receta de 20+ años</div>
+    </div>
+  </div>
+
+  <div class="diagnosis-box">
+    <h3>🔥 Diagnóstico real</h3>
+    <p>El problema no es el producto. Receta familiar auténtica con 20 años de historia es un activo que la mayoría de restaurantes no tiene. El problema es <strong>distribución</strong>: no llegan a suficiente gente cada semana para llenar la capacidad instalada que ya tienen. Un restaurante operando al 35-40% de capacidad con producto de calidad tiene exactamente una solución: hacer que más personas sepan que existen de forma consistente.</p>
+  </div>
+
+  <div class="diagnosis-box" style="background: linear-gradient(135deg, rgba(45,106,79,0.15), rgba(44,36,32,0.8)); border-left-color: var(--green-light);">
+    <h3 style="color: var(--green-light);">📊 Lo que están dejando sobre la mesa</h3>
+    <p>Operando al <strong>80% de capacidad</strong>, el mismo restaurante debería facturar <strong>$25,000 – $35,000 MXN</strong> por fin de semana. Eso representa <strong>$520,000 – $1,040,000 MXN al año</strong> que el negocio no captura por falta de demanda consistente. El Día del Padre es la oportunidad perfecta para cambiar esa dinámica.</p>
+  </div>
+</section>
+
+<!-- SCENARIOS -->
+<section>
+  <div class="section-label">02 · Los tres escenarios</div>
+  <h2 class="section-title">¿Cómo se relanza?</h2>
+
+  <div class="scenarios-wrapper">
+
+    <!-- SCENARIO 1 -->
+    <div class="scenario-card s1" id="s1">
+      <div class="scenario-header" onclick="toggleScenario('s1')">
+        <div class="scenario-number">01</div>
+        <div class="scenario-info">
+          <div class="scenario-tag">Máximo potencial · Delegable</div>
+          <div class="scenario-name">Con Marca Personal</div>
+          <div class="scenario-tagline">Construye audiencia digital las 8 semanas previas. Alguien documenta la preparación. El evento es el lanzamiento de algo permanente.</div>
+        </div>
+        <div class="toggle-icon">+</div>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-body-inner">
+
+          <div class="metrics-row">
+            <div class="metric-box">
+              <div class="mb-num">$12–15K</div>
+              <div class="mb-label">Inversión MXN</div>
+            </div>
+            <div class="metric-box">
+              <div class="mb-num">40K</div>
+              <div class="mb-label">Alcance personas</div>
+            </div>
+            <div class="metric-box">
+              <div class="mb-num">80–200</div>
+              <div class="mb-label">Clientes nuevos</div>
+            </div>
+            <div class="metric-box">
+              <div class="mb-num">3.5x–8x</div>
+              <div class="mb-label">ROI proyectado</div>
+            </div>
+          </div>
+
+          <p class="body-text">Alguien del negocio (no necesariamente el dueño) documenta las 8 semanas de preparación: el adobo, el carbón, la historia familiar, los detalles que nadie más tiene. Eso construye una audiencia que llega al evento ya convencida y sigue consumiendo después.</p>
+
+          <h4 style="font-size:13px; letter-spacing:2px; text-transform:uppercase; font-family:'DM Mono',monospace; color:var(--text-muted); margin-bottom:16px;">Inversión estimada</h4>
+          <table class="invest-table">
+            <tr><td>Meta Ads (8 semanas)</td><td>$800 – $1,500 MXN</td></tr>
+            <tr><td>Persona delegada para contenido</td><td>$2,000 – $4,000 MXN</td></tr>
+            <tr><td>DJ para el evento</td><td>$2,000 – $4,000 MXN</td></tr>
+            <tr><td>Premios sorteo (iPhone + Licuadora + Trastes)</td><td>$8,200 MXN</td></tr>
+            <tr><td>Volantes de apoyo + material</td><td>$500 MXN</td></tr>
+            <tr class="total"><td>Total inversión</td><td>~$13,500 – $18,200 MXN</td></tr>
+          </table>
+
+          <div class="two-col">
+            <div class="pro-con-box pros">
+              <h4>✓ Ventajas</h4>
+              <ul>
+                <li>Construye activo digital permanente</li>
+                <li>Clientes fieles se sienten parte del proceso</li>
+                <li>Contenido genera expectativa orgánica sin costo</li>
+                <li>El negocio existe digitalmente después del evento</li>
+                <li>Genera reservaciones anticipadas</li>
+                <li>Mayor ROI proyectado de los 3 escenarios</li>
+              </ul>
+            </div>
+            <div class="pro-con-box cons">
+              <h4>✗ Desventajas</h4>
+              <ul>
+                <li>Requiere delegar a alguien comprometido</li>
+                <li>Consistencia de 8 semanas sin interrupciones</li>
+                <li>Si el contenido es irregular, daña la imagen</li>
+                <li>Mayor compromiso inicial de tiempo y coordinación</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="background:var(--smoke); border-radius:3px; padding:20px; border-left:3px solid var(--ember);">
+            <p style="font-size:13px; color:var(--text-muted); line-height:1.8;"><strong style="color:var(--cream);">Proyección Día del Padre:</strong> Escenario conservador 60 mesas × $900 MXN = <strong style="color:var(--ember);">$54,000 MXN</strong>. Escenario optimista 100 grupos × $1,200 MXN = <strong style="color:var(--ember);">$120,000 MXN</strong>. ROI 3.5x a 8x sobre inversión total.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENARIO 2 -->
+    <div class="scenario-card s2" id="s2">
+      <div class="scenario-header" onclick="toggleScenario('s2')">
+        <div class="scenario-number">02</div>
+        <div class="scenario-info">
+          <div class="scenario-tag">Digital sin aparecer · Ads pagados</div>
+          <div class="scenario-name">Solo Ads + WhatsApp</div>
+          <div class="scenario-tagline">Meta Ads segmentado a 5km. WhatsApp como embudo de calentamiento. Sin marca personal. Sin cara visible del negocio.</div>
+        </div>
+        <div class="toggle-icon">+</div>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-body-inner">
+
+          <div class="metrics-row">
+            <div class="metric-box">
+              <div class="mb-num">$13–16K</div>
+              <div class="mb-label">Inversión MXN</div>
+            </div>
+            <div class="metric-box">
+              <div class="mb-num">20K</div>
+              <div class="mb-label">Alcance personas</div>
+            </div>
+            <div class="metric-box">
+              <div class="mb-num">20–140</div>
+              <div class="mb-label">Leads nuevos</div>
+            </div>
+            <div class="metric-box">
+              <div class="mb-num">2x–6.7x</div>
+              <div class="mb-label">ROI proyectado</div>
+            </div>
+          </div>
+
+          <p class="body-text">Video corto del carbón encendido como creativo del ad. CTA directo a WhatsApp. Grupo de calentamiento 7 días previos al evento con guión definido. El dueño no aparece. Los sorteos y bonos hacen el trabajo de conversión.</p>
+
+          <h4 style="font-size:13px; letter-spacing:2px; text-transform:uppercase; font-family:'DM Mono',monospace; color:var(--text-muted); margin-bottom:16px;">Plan WhatsApp — 7 días</h4>
+          <div class="wa-plan">
+            <div class="wa-day"><div class="wa-day-num">DÍA 1</div><div class="wa-day-text"><strong>Bienvenida + expectativa</strong>Bienvenido al grupo exclusivo. Esta semana te contamos por qué este pollo es diferente. Spoiler: tiene más de 20 años de historia.</div></div>
+            <div class="wa-day"><div class="wa-day-num">DÍA 2</div><div class="wa-day-text"><strong>El origen — historia familiar</strong>Esta receta no se compró ni se copió. Se heredó. El adobo que vas a probar lo perfeccionó la familia durante años.</div></div>
+            <div class="wa-day"><div class="wa-day-num">DÍA 3</div><div class="wa-day-text"><strong>El proceso — carbón real</strong>La mayoría de pollos "al carbón" se hacen en gas. El nuestro no. Carbón real, temperatura a ojo, tiempo exacto.</div></div>
+            <div class="wa-day"><div class="wa-day-num">DÍA 4</div><div class="wa-day-text"><strong>Revelar bonos — urgencia suave</strong>Ok, ya es momento de contarte qué va a pasar el día del evento si estás ahí: descuento exclusivo, sorteo de 3 premios y algo más.</div></div>
+            <div class="wa-day"><div class="wa-day-num">DÍA 5</div><div class="wa-day-text"><strong>Prueba social anticipada</strong>Ya somos X personas en este grupo. Si tienes alguien que quiera venir, el acceso se cierra mañana.</div></div>
+            <div class="wa-day"><div class="wa-day-num">DÍA 6</div><div class="wa-day-text"><strong>Último aviso + bono sorpresa</strong>Los primeros 20 en llegar se llevan algo extra. El grupo se cierra esta noche. Llega temprano.</div></div>
+            <div class="wa-day"><div class="wa-day-num">DÍA 7</div><div class="wa-day-text"><strong>Día del evento</strong>Hoy es el día 🔥 Muestra este mensaje en caja y activas tu descuento. Te esperamos.</div></div>
+          </div>
+
+          <table class="invest-table">
+            <tr><td>Meta Ads (2 semanas concentradas)</td><td>$1,200 – $2,000 MXN</td></tr>
+            <tr><td>DJ para el evento</td><td>$2,000 – $4,000 MXN</td></tr>
+            <tr><td>Premios sorteo</td><td>$8,200 MXN</td></tr>
+            <tr><td>Volantes de apoyo</td><td>$500 MXN</td></tr>
+            <tr class="total"><td>Total inversión</td><td>~$11,900 – $14,700 MXN</td></tr>
+          </table>
+
+          <div class="two-col">
+            <div class="pro-con-box pros">
+              <h4>✓ Ventajas</h4>
+              <ul>
+                <li>Dueño no aparece en cámara</li>
+                <li>Fácil de ejecutar operativamente</li>
+                <li>Captura base de datos nueva (WhatsApp)</li>
+                <li>Se puede lanzar en 1 semana</li>
+                <li>Mensurable con datos exactos</li>
+              </ul>
+            </div>
+            <div class="pro-con-box cons">
+              <h4>✗ Desventajas</h4>
+              <ul>
+                <li>No construye activo permanente</li>
+                <li>Al parar ads, para el flujo</li>
+                <li>Depende de calidad del creativo</li>
+                <li>Clientes fieles no se enteran si no usan redes</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENARIO 3 -->
+    <div class="scenario-card s3" id="s3">
+      <div class="scenario-header" onclick="toggleScenario('s3')">
+        <div class="scenario-number">03</div>
+        <div class="scenario-info">
+          <div class="scenario-tag">Tradicional · Bajo riesgo</div>
+          <div class="scenario-name">Sin Redes — A la Antigua</div>
+          <div class="scenario-tagline">Volantes un mes antes. DJ, música, sorteos, regalar pollos. Anuncio entre clientes fieles. Sin Meta, sin WhatsApp estructurado.</div>
+        </div>
+        <div class="toggle-icon">+</div>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-body-inner">
+
+          <div class="metrics-row">
+            <div class="metric-box">
+              <div class="mb-num">$6–10K</div>
+              <div class="mb-label">Inversión MXN</div>
+            </div>
+            <div class="metric-box">
+              <div class="mb-num">5K</div>
+              <div class="mb-label">Alcance personas</div>
+            </div>
+            <div class="metric-box">
+              <div class="mb-num">20–150</div>
+              <div class="mb-label">Clientes nuevos</div>
+            </div>
+            <div class="metric-box">
+              <div class="mb-num">2.1x–7.7x</div>
+              <div class="mb-label">ROI proyectado</div>
+            </div>
+          </div>
+
+          <p class="body-text">El método conocido. Volantes en radio cercano desde 30 días antes. DJ el día del evento. Regalar pollos a los primeros en llegar. Los clientes fieles son la base garantizada. El Día del Padre hace buena parte del trabajo solo.</p>
+
+          <table class="invest-table">
+            <tr><td>Volantes impresos (2,000–5,000 piezas)</td><td>$800 – $1,500 MXN</td></tr>
+            <tr><td>Distribución de volantes (2–3 días)</td><td>$600 MXN</td></tr>
+            <tr><td>DJ para el evento</td><td>$2,000 – $4,000 MXN</td></tr>
+            <tr><td>Pollos para regalar (20–30 pollos)</td><td>$1,500 – $2,500 MXN</td></tr>
+            <tr><td>Decoración del local</td><td>$500 – $1,000 MXN</td></tr>
+            <tr class="total"><td>Total inversión</td><td>~$5,400 – $9,600 MXN</td></tr>
+          </table>
+
+          <div class="two-col">
+            <div class="pro-con-box pros">
+              <h4>✓ Ventajas</h4>
+              <ul>
+                <li>El dueño hace lo que ya sabe</li>
+                <li>Menor inversión de los 3 escenarios</li>
+                <li>Cero curva de aprendizaje</li>
+                <li>Clientes fieles responden bien</li>
+                <li>DJ + música = ambiente memorable</li>
+                <li>Menor riesgo operativo</li>
+              </ul>
+            </div>
+            <div class="pro-con-box cons">
+              <h4>✗ Desventajas</h4>
+              <ul>
+                <li>No captura base de datos nueva</li>
+                <li>Ningún activo post-evento</li>
+                <li>Alcance muy limitado geográficamente</li>
+                <li>Sin métricas medibles con precisión</li>
+                <li>En 2–3 años funcionará cada vez menos</li>
+                <li>Depende de la fecha para llenar</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section>
+  <div class="section-label">03 · Comparativo</div>
+  <h2 class="section-title">Los números lado a lado</h2>
+
+  <div class="comp-table-wrap">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Métrica</th>
+          <th>E1 · Marca Personal</th>
+          <th>E2 · Solo Ads</th>
+          <th>E3 · Tradicional</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Inversión total</td>
+          <td class="mid">$13,500–18,200 MXN</td>
+          <td class="mid">$11,900–14,700 MXN</td>
+          <td class="winner">$5,400–9,600 MXN</td>
+        </tr>
+        <tr>
+          <td>Alcance estimado</td>
+          <td class="winner">15,000–40,000 personas</td>
+          <td class="mid">8,000–20,000 personas</td>
+          <td class="low">2,000–5,000 personas</td>
+        </tr>
+        <tr>
+          <td>Clientes nuevos captados</td>
+          <td class="winner">80–200</td>
+          <td class="mid">20–140</td>
+          <td class="mid">20–150</td>
+        </tr>
+        <tr>
+          <td>ROI proyectado</td>
+          <td class="winner">3.5x – 8x</td>
+          <td class="mid">2x – 6.7x</td>
+          <td class="mid">2.1x – 7.7x</td>
+        </tr>
+        <tr>
+          <td>Base de datos generada</td>
+          <td class="winner">Alta</td>
+          <td class="mid">Media</td>
+          <td class="low">Ninguna</td>
+        </tr>
+        <tr>
+          <td>Activo post-evento</td>
+          <td class="winner">Alto (permanente)</td>
+          <td class="mid">Bajo</td>
+          <td class="low">Ninguno</td>
+        </tr>
+        <tr>
+          <td>Riesgo operativo</td>
+          <td class="mid">Medio</td>
+          <td class="mid">Medio</td>
+          <td class="winner">Bajo</td>
+        </tr>
+        <tr>
+          <td>Comodidad del dueño</td>
+          <td class="low">Baja (requiere delegar)</td>
+          <td class="mid">Media</td>
+          <td class="winner">Alta</td>
+        </tr>
+        <tr>
+          <td>Sostenibilidad 2 años</td>
+          <td class="winner">Alta</td>
+          <td class="mid">Media</td>
+          <td class="low">Baja</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- RECOMMENDATION -->
+<section>
+  <div class="rec-section">
+    <div class="section-label">04 · Veredicto</div>
+    <h2>La recomendación real</h2>
+
+    <p>Si el objetivo es <strong>solo el Día del Padre</strong>, el Escenario 3 es suficiente. La fecha hace la mitad del trabajo sola y el riesgo financiero es el más bajo.</p>
+
+    <p>Si el objetivo es que este evento sea <strong>el inicio de salir del punto de equilibrio para siempre</strong>, la respuesta es diferente.</p>
+
+    <p><strong>La recomendación óptima: Escenario 3 como base + capa de WhatsApp del Escenario 2.</strong> El tío hace todo lo que ya planeó sin cambiar nada. DJ, volantes, música, pollos de regalo. La única adición: en caja, cada cliente que paga deja su número. Un familiar los agrega al grupo de WhatsApp del restaurante. Costo adicional cero. Activo enorme.</p>
+
+    <p>Si las métricas del evento convencen y hay disposición a delegar, <strong>el Escenario 1 es el de mayor retorno real a 12 meses</strong>. Un restaurante familiar con receta única y 20 años de historia es exactamente el contenido que más conecta hoy. No necesita baile ni trends. Solo autenticidad, y eso ya lo tiene.</p>
+
+    <div class="roadmap" style="margin-top:40px;">
+      <div class="section-label" style="margin-bottom:24px;">Roadmap de ejecución — 8 semanas</div>
+
+      <div class="roadmap-phase active">
+        <div class="phase-dot">W1</div>
+        <div class="phase-content">
+          <h4>Semanas 1–2 · Preparación</h4>
+          <p>Menú definido. Premios comprados y en mano. WhatsApp Business configurado. Material visual listo (fotos + video del carbón). Personal confirmado para el día del evento.</p>
+        </div>
+      </div>
+
+      <div class="roadmap-phase active">
+        <div class="phase-dot">W3</div>
+        <div class="phase-content">
+          <h4>Semanas 3–5 · Captación</h4>
+          <p>Distribución de volantes en radio 5km. Lanzamiento de ad en Meta (si aplica Escenario 1 o 2). Inicio de calentamiento en grupo de WhatsApp. Anuncio entre clientes fieles por mensaje directo.</p>
+        </div>
+      </div>
+
+      <div class="roadmap-phase active">
+        <div class="phase-dot">W6</div>
+        <div class="phase-content">
+          <h4>Semana 6–7 · Calentamiento final</h4>
+          <p>Guión de WhatsApp días 1–7. Urgencia progresiva. Revelar bonos. Cierre del grupo el día 6. Recordatorio el día del evento en la mañana.</p>
+        </div>
+      </div>
+
+      <div class="roadmap-phase active">
+        <div class="phase-dot">★</div>
+        <div class="phase-content">
+          <h4>Semana 8 · Día del Padre — El evento</h4>
+          <p>Apertura normal. Primeros 20 clientes activan bono en caja. Hora del sorteo en vivo: Trastes → Licuadora → iPhone 13. Captura de número de cada cliente. Registro de consumo por mesa.</p>
+        </div>
+      </div>
+
+      <div class="roadmap-phase">
+        <div class="phase-dot">+7</div>
+        <div class="phase-content">
+          <h4>Post-evento · Sistematización</h4>
+          <p>Reporte de métricas al cliente. Conversión del grupo de "inauguración" a club semanal. Mensaje de regreso con cupón. Base de datos lista para activar cada viernes.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RISKS -->
+<section>
+  <div class="section-label">05 · Gestión de riesgo</div>
+  <h2 class="section-title">Lo que puede salir mal y cómo prevenirlo</h2>
+
+  <div class="risk-list">
+    <div class="risk-item">
+      <div class="risk-icon">🍗</div>
+      <div class="risk-content">
+        <h5>Se acaba el producto</h5>
+        <p>Preparar inventario para el doble de la capacidad normal ese día. Si normalmente venden 30 pollos, preparar 60–80. Confirmar proveedor con anticipación. Quedarse sin producto el día de reinauguración es el peor escenario posible.</p>
+      </div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-icon">👥</div>
+      <div class="risk-content">
+        <h5>El grupo se llena pero nadie va</h5>
+        <p>El mensaje del día 6 con urgencia real y el bono de primeros 20 en llegar reduce esto significativamente. Si hay 200 en el grupo y solo van 20, el problema fue el calentamiento, no el ad.</p>
+      </div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-icon">🎰</div>
+      <div class="risk-content">
+        <h5>El sorteo genera conflicto legal</h5>
+        <p>No vender boletos por separado. Número de sorteo = ticket de consumo ese día. Sin venta de boletos independiente evita el marco legal de rifas (SEGOB). Mecánica clara desde el grupo antes del evento.</p>
+      </div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-icon">⚡</div>
+      <div class="risk-content">
+        <h5>El personal no da abasto</h5>
+        <p>Contratar mínimo 1 persona extra solo para ese día. Un evento de reinauguración mal atendido es peor que no hacer el evento. La experiencia del cliente ese día define si regresa o no.</p>
+      </div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-icon">📱</div>
+      <div class="risk-content">
+        <h5>El ad no convierte (aplica Escenario 1 y 2)</h5>
+        <p>Si al día 3 el ad tiene menos de 20 leads, pausar y cambiar el creativo antes de desperdiciar el presupuesto restante. El video del carbón real siempre convierte mejor que imágenes de stock.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIDELIZATION -->
+<section>
+  <div class="section-label">06 · Más allá del evento</div>
+  <h2 class="section-title">Cómo se fideliza después</h2>
+
+  <p class="body-text">La gente no regresa a donde come bien. Regresa a donde se siente parte de algo. La fidelización aquí no es tecnología ni puntos ni apps. Es hacer que el cliente sienta que ese restaurante es suyo también.</p>
+
+  <div class="context-grid" style="margin-bottom:0;">
+    <div class="context-item">
+      <div class="ci-label">Historia como ancla</div>
+      <div class="ci-value">"Esta receta tiene 20 años" no es un dato, es una <strong>identidad</strong>. El cliente que lo sabe siente que al ir preserva algo auténtico.</div>
+    </div>
+    <div class="context-item">
+      <div class="ci-label">WhatsApp como comunidad</div>
+      <div class="ci-value">No solo promociones. <strong>Insider content</strong>: el adobo de esta semana, cantidad limitada, detalles que los demás no saben.</div>
+    </div>
+    <div class="context-item">
+      <div class="ci-label">Reconocimiento nominal</div>
+      <div class="ci-value">Recordar el nombre o la orden habitual del cliente es <strong>más poderoso que cualquier cupón</strong>. Costo cero, impacto permanente.</div>
+    </div>
+    <div class="context-item">
+      <div class="ci-label">Club de frecuencia</div>
+      <div class="ci-value">Tarjeta física sellada en caja. <strong>5 visitas = 1 pollo gratis.</strong> Cambia el comportamiento de antojo a acumulación.</div>
+    </div>
+    <div class="context-item">
+      <div class="ci-label">Cupón de regreso físico</div>
+      <div class="ci-value">Entregado en mano al salir. <strong>Validez 15–21 días.</strong> El objeto físico en la bolsa recuerda que tienen algo pendiente con ese lugar.</div>
+    </div>
+    <div class="context-item">
+      <div class="ci-label">Fecha especial</div>
+      <div class="ci-value">Capturar mes de cumpleaños en caja. <strong>Mensaje + bono real ese día.</strong> El cliente siente que el restaurante lo conoce.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <div class="brand">BE AI</div>
+  <p>PROPUESTA ESTRATÉGICA · REINAUGURACIÓN POLLOS AL CARBÓN · 2026</p>
+  <p style="margin-top:8px;">Elaborado como borrador de trabajo — sujeto a ajustes con datos reales del cliente</p>
+</div>
+
+<script>
+  function toggleScenario(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+
+  // Animate on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section, .rec-section').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
